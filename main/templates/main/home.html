@@ -1,0 +1,52 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; padding: 40px;">
+    <h1 style="color: var(--primary); margin-bottom: 20px;">Welcome to Your Dashboard</h1>
+
+    {% if user.is_authenticated %}
+        <div class="card" style="background: white; padding: 30px; border-radius: 12px; box-shadow: var(--shadow);">
+            <h2 style="margin-bottom: 20px;">Hello, {{ user.username }}! 👋</h2>
+            <p style="margin-bottom: 15px; color: var(--text-secondary);">
+                <strong>Email:</strong> {{ user.email|default:"Not provided" }}
+            </p>
+            <p style="margin-bottom: 15px; color: var(--text-secondary);">
+                <strong>Joined:</strong> {{ user.date_joined|date:"F d, Y" }}
+            </p>
+            <p style="margin-bottom: 30px; color: var(--text-secondary);">
+                <strong>Last Login:</strong> {{ user.last_login|date:"F d, Y H:i"|default:"First time!" }}
+            </p>
+
+            <div style="display: flex; gap: 15px;">
+                <a href="{% url 'logout' %}"
+                   style="background: var(--primary); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none;">
+                    Logout
+                </a>
+                <button onclick="window.location.href='{% url 'login' %}'"
+                        style="background: var(--surface); color: var(--primary); padding: 12px 24px; border-radius: 8px; border: 2px solid var(--primary); cursor: pointer;">
+                    Back to Login
+                </button>
+            </div>
+        </div>
+    {% else %}
+        <div class="card" style="background: white; padding: 30px; border-radius: 12px; box-shadow: var(--shadow); text-align: center;">
+            <h2 style="margin-bottom: 20px;">Welcome! 👋</h2>
+            <p style="margin-bottom: 30px; color: var(--text-secondary);">
+                Please login or register to access your dashboard.
+            </p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <a href="{% url 'login' %}"
+                   style="background: var(--primary); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none;">
+                    Login
+                </a>
+                <a href="{% url 'register' %}"
+                   style="background: var(--surface); color: var(--primary); padding: 12px 24px; border-radius: 8px; text-decoration: none; border: 2px solid var(--primary);">
+                    Register
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
